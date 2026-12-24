@@ -1,25 +1,59 @@
 # Dukano store
 
-A responsive ecommerce landing page in plain HTML, CSS and JavaScript, with no build step.
+An ecommerce store with customer accounts, orders and an admin panel. It runs on your own server with Docker and has no third-party runtime packages.
 
-Live site: https://seleste3580-dev.github.io/dukano-store/
+Demo of the storefront, without accounts or ordering: https://seleste3580-dev.github.io/dukano-store/
 
-It has product search, department filters, sorting, daily deals, quick view, saved products and a cart that is remembered in the browser.
+## What it does
 
-This is a demo storefront. Products, prices and ratings are samples. Checkout and the newsletter form are not connected to a backend.
+**Customers** can search and filter products, save items, check out as a guest or with an account, use coupons, pay cash on delivery or arrange payment on WhatsApp, track and cancel orders, and review products they have received.
 
-## Run it
+**Admins** get a sales dashboard with low-stock alerts, and can manage products and photos, orders, customers, other admins, coupons, reviews and store settings, including any currency. Orders and newsletter emails can be exported as CSV.
+
+## Put it on your server
+
+You need a Linux server, and a domain whose DNS record points to it. From your own computer:
 
 ```sh
-npm start   # http://localhost:8080
+./deploy/remote.sh root@SERVER_IP shop.example.com you@example.com
+```
+
+Or on the server itself:
+
+```sh
+git clone https://github.com/seleste3580-dev/dukano-store.git /opt/dukano-store
+cd /opt/dukano-store
+sudo ./deploy/install.sh shop.example.com you@example.com
+```
+
+This installs Docker if needed, starts the store and prints your admin password once. If ports 80 and 443 are free, HTTPS is set up for you. If another web server is using them, the script leaves it alone and prints the few lines to add to it.
+
+The admin panel is at `https://shop.example.com/admin/`.
+
+| Task | Command |
+| --- | --- |
+| Update to the latest code | `./deploy/update.sh` |
+| Back up now | `./deploy/backup.sh` |
+| Restore a backup | `./deploy/restore.sh backups/FILE.tar.gz` |
+| Reset a forgotten admin password | `./deploy/reset-admin.sh you@example.com` |
+| See the logs | `docker compose logs -f app` |
+
+Backups are kept in `backups/` on the same server. Copy them somewhere else too.
+
+## Before you open
+
+- Replace the sample products, and set the store name, currency and delivery fee in Settings.
+- Check the delivery, returns and warranty wording in `site/index.html`. It is sample text.
+- The store does not send emails or take online payments yet.
+
+## Develop
+
+Needs Node 22.13 or newer.
+
+```sh
+npm start                              # http://localhost:8080
+node server/admin.js you@example.com   # create an admin
 npm test
 ```
 
-## Change it
-
-- Products, prices and artwork: `site/products.js`
-- Delivery fee and free delivery limit: `site/store.js` (the page text is in `site/index.html`)
-- Currency: `money` in `site/app.js`
-- Colours: the variables at the top of `site/styles.css`
-
-Every push to `main` runs the tests and deploys `site/` to GitHub Pages.
+`site/` is the storefront, `admin/` the admin panel and `server/` the API and database. Every push to `main` tests all of it, including the deployment scripts, then publishes the demo to GitHub Pages. It does not deploy to your server.

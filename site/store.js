@@ -1,7 +1,6 @@
-export const FREE_DELIVERY_OVER = 50;
-export const DELIVERY_FEE = 4.99;
+export const demoSettings = { currency: 'USD', deliveryFee: 4.99, freeOver: 50 };
 
-export const discount = (p) => Math.round((1 - p.price / p.was) * 100);
+export const discount = (p) => Math.round((p.was ? 1 - p.price / p.was : 0) * 100);
 
 const sorters = {
   popular: (a, b) => b.sold - a.sold,
@@ -22,10 +21,10 @@ export function findProducts(products, { category = 'All', query = '', sort = 'p
     .sort(sorters[sort]);
 }
 
-export function cartTotals(products, cart) {
+export function cartTotals(products, cart, settings = demoSettings) {
   const lines = products.filter((p) => cart[p.id] > 0).map((p) => ({ ...p, qty: cart[p.id] }));
   const count = lines.reduce((sum, l) => sum + l.qty, 0);
   const subtotal = lines.reduce((sum, l) => sum + l.qty * l.price, 0);
-  const delivery = count === 0 || subtotal > FREE_DELIVERY_OVER ? 0 : DELIVERY_FEE;
+  const delivery = count === 0 || subtotal > settings.freeOver ? 0 : settings.deliveryFee;
   return { lines, count, subtotal, delivery, total: subtotal + delivery };
 }

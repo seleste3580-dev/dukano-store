@@ -25,6 +25,7 @@ export const products = [
 ];
 
 const drawings = {
+  box: '<path d="m100 28 68 32v78l-68 34-68-34V60Z" fill="#d9a066"/><path d="m100 28 68 32-68 32-68-32Z" fill="#efc48f"/><path d="M100 92v80l68-34V60Z" fill="#b97f45"/><path d="m66 44 68 32v26l-14-7V83L52 51Z" fill="#fff3e2"/>',
   phone: '<rect x="56" y="16" width="88" height="168" rx="16" fill="#23222b"/><rect x="62" y="22" width="76" height="156" rx="11" fill="#3b82d6"/><path d="M62 118c26-30 50 14 76-22v71a11 11 0 0 1-11 11H73a11 11 0 0 1-11-11Z" fill="#ffc93d"/><circle cx="112" cy="70" r="17" fill="#fff"/><rect x="88" y="28" width="24" height="7" rx="3.5" fill="#23222b"/>',
   headphones: '<path d="M42 118v-16a58 58 0 0 1 116 0v16" fill="none" stroke="#23222b" stroke-width="13"/><rect x="30" y="104" width="36" height="62" rx="16" fill="#0c5a5b"/><rect x="134" y="104" width="36" height="62" rx="16" fill="#0c5a5b"/><rect x="58" y="108" width="14" height="54" rx="7" fill="#e9a27d"/><rect x="128" y="108" width="14" height="54" rx="7" fill="#e9a27d"/>',
   watch: '<path d="M74 14h52l6 50H68ZM68 136h64l-6 50H74Z" fill="#e5602a"/><rect x="52" y="50" width="96" height="100" rx="26" fill="#23222b"/><rect x="60" y="58" width="80" height="84" rx="19" fill="#0f3d3e"/><path d="M68 104h16l8-20 14 36 9-16h17" fill="none" stroke="#7ff0c2" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><rect x="148" y="88" width="7" height="24" rx="3" fill="#23222b"/>',
@@ -43,5 +44,5 @@ const drawings = {
   lipstick: '<path d="M80 82V46c0-8 30-28 40-28v64Z" fill="#d42a4f"/><path d="M80 82V46c0-6 12-14 22-20v56Z" fill="#ef4d70"/><rect x="74" y="80" width="52" height="30" fill="#d9b382"/><rect x="66" y="108" width="68" height="74" rx="5" fill="#23222b"/><path d="M80 120v48" stroke="#5a5661" stroke-width="6" stroke-linecap="round"/>',
 };
 
-export const drawing = (name) => `<svg viewBox="0 0 200 200" aria-hidden="true">${drawings[name]}</svg>`;
+export const drawing = (name) => `<svg viewBox="0 0 200 200" aria-hidden="true">${drawings[name] ?? drawings.box}</svg>`;
 export const hasDrawing = (name) => name in drawings;

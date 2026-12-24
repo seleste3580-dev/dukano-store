@@ -40,6 +40,7 @@ jobs:
           docker compose exec -T app node -e "new (require('node:sqlite').DatabaseSync)('/data/store.db').exec('DELETE FROM orders')"
           echo RESTORE | ./deploy/restore.sh "$(ls backups/*.tar.gz | head -1)"
           docker compose exec -T app node -e "const n = new (require('node:sqlite').DatabaseSync)('/data/store.db').prepare('SELECT COUNT(*) AS n FROM orders').get().n; if (n !== 1) throw new Error('orders after restore: ' + n)"
+          test "$(docker compose exec -T app ls /data/uploads | wc -l)" = 1
           if [ "$GITHUB_EVENT_NAME" != pull_request ]; then ./deploy/update.sh; fi
       - run: docker compose logs
         if: failure()

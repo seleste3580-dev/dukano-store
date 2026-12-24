@@ -13,7 +13,16 @@ COPY=$(mktemp)
 trap 'rm -f "$COPY"' EXIT
 cp "$FILE" "$COPY"
 ./deploy/backup.sh
+# Whatever happens next, bring the store back up.
+trap 'rm -f "$COPY"; docker compose up -d --wait' EXIT
 docker compose stop app
-docker compose run --rm -T --no-deps app sh -c 'rm -rf /data/store.db* /data/uploads && tar -xz -C /data' < "$COPY"
-docker compose up -d --wait
+docker compose run --rm -T --no-deps app sh -c '
+  set -e
+  rm -rf /data/.restore
+  mkdir /data/.restore
+  trap "rm -rf /data/.restore" EXIT
+  tar -xz -C /data/.restore
+  DATA_DIR=/data/.restore node server/check.js
+  rm -rf /data/store.db* /data/uploads
+  mv /data/.restore/store.db /data/.restore/uploads /data/' < "$COPY"
 echo "Restored $FILE"

@@ -10,10 +10,13 @@ while [[ -e $FILE ]]; do sleep 1; FILE="backups/store-$(date +%Y%m%d-%H%M%S).tar
 trap 'rm -f "$FILE.part"' EXIT
 docker compose exec -T app sh -c '
   set -e
-  rm -f /tmp/store.db
-  node server/backup.js /tmp/store.db >&2
-  tar -cz -C /tmp store.db -C /data uploads
-  rm -f /tmp/store.db' > "$FILE.part"
+  # BusyBox tar only honours one -C, so everything is gathered in one folder first.
+  rm -rf /data/.backup
+  mkdir /data/.backup
+  trap "rm -rf /data/.backup" EXIT
+  node server/backup.js /data/.backup/store.db >&2
+  ln -s ../uploads /data/.backup/uploads
+  tar -czh -C /data/.backup store.db uploads' > "$FILE.part"
 tar -tzf "$FILE.part" >/dev/null
 mv "$FILE.part" "$FILE"
 find backups -name 'store-*.tar.gz' | sort -r | tail -n +15 | xargs -r rm --

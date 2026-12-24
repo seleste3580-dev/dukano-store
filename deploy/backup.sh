@@ -6,6 +6,7 @@ umask 077
 mkdir -p backups
 
 FILE="backups/store-$(date +%Y%m%d-%H%M%S).tar.gz"
+while [[ -e $FILE ]]; do sleep 1; FILE="backups/store-$(date +%Y%m%d-%H%M%S).tar.gz"; done
 trap 'rm -f "$FILE.part"' EXIT
 docker compose exec -T app sh -c '
   set -e

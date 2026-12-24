@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dukano | Phones, fashion and home goods online</title>
+  <meta name="description" content="Shop phones, fashion, home goods and beauty at Dukano. Daily deals and free delivery on orders over $50.">
+  <meta name="theme-color" content="#c94106">
+  <meta property="og:title" content="Dukano online store">
+  <meta property="og:description" content="Phones, fashion, home goods and beauty with new deals every day.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="topbar">
+    <div class="wrap">
+      <span>Free delivery on orders over $50</span>
+      <nav aria-label="Help"><a href="#faq">Help</a><a href="#delivery">Delivery and returns</a></nav>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="wrap header-row">
+      <a class="logo" href="./" aria-label="Dukano home">dukano<i></i></a>
+      <form class="search" id="search-form" role="search">
+        <label class="sr" for="search">Search products</label>
+        <input id="search" type="search" placeholder="Search phones, shoes, kitchen..." autocomplete="off">
+        <button type="submit">Search</button>
+      </form>
+      <div class="header-actions">
+        <button class="icon-btn" id="saved-btn" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11Z"/></svg>
+          <span>Saved</span><b id="saved-count" hidden>0</b>
+        </button>
+        <button class="icon-btn" id="cart-btn" type="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.5 11h10L20 7H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="16" cy="19" r="1.5"/></svg>
+          <span>Cart</span><b id="cart-count" hidden>0</b>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap hero-grid">
+      <nav class="departments" id="departments" aria-label="Departments"></nav>
+      <div class="hero">
+        <div class="hero-copy">
+          <h1>Big upgrades, small prices.</h1>
+          <p>Phones, audio and wearables with up to 45% off this week.</p>
+          <a class="btn btn-light" href="#products" data-go="Electronics">Shop electronics</a>
+        </div>
+        <div class="hero-art" id="hero-art" aria-hidden="true"></div>
+      </div>
+      <div class="promos">
+        <a class="promo promo-teal" href="#products" data-go="Fashion">
+          <span><strong>Fresh kicks</strong>Fashion from $19</span><span class="promo-art" data-art="sneaker"></span>
+        </a>
+        <a class="promo promo-yellow" href="#products" data-go="Home">
+          <span><strong>Kitchen reset</strong>Home from $24</span><span class="promo-art" data-art="blender"></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="wrap deals" id="deals" aria-labelledby="deals-title">
+      <div class="deals-head">
+        <h2 id="deals-title">Today's deals</h2>
+        <p>Ends in <span id="countdown" role="timer">00:00:00</span></p>
+        <a href="#products" data-go="All">See all products</a>
+      </div>
+      <div class="deal-row" id="deal-row" tabindex="0" role="region" aria-label="Today's deals, scrollable"></div>
+    </section>
+
+    <section class="wrap" id="products" aria-labelledby="products-title">
+      <div class="products-head">
+        <div>
+          <h2 id="products-title">All products</h2>
+          <p id="result-count" aria-live="polite"></p>
+        </div>
+        <label class="sort">Sort by
+          <select id="sort">
+            <option value="popular">Most popular</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+            <option value="discount">Biggest discount</option>
+          </select>
+        </label>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Filter by department"></div>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" hidden>
+        <h3>Nothing matches yet</h3>
+        <p>Try a different search or browse every product.</p>
+        <button class="btn" type="button" id="reset">Show all products</button>
+      </div>
+    </section>
+
+    <section class="wrap delivery" id="delivery" aria-labelledby="delivery-title">
+      <h2 id="delivery-title">Delivery and returns</h2>
+      <dl>
+        <div><dt>Delivery</dt><dd>$4.99 flat rate, or free when your order is over $50.</dd></div>
+        <div><dt>Returns</dt><dd>Send unused items back within 14 days for a refund.</dd></div>
+        <div><dt>Payment</dt><dd>Pay by card, mobile money or cash on delivery.</dd></div>
+      </dl>
+    </section>
+
+    <section class="wrap faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Common questions</h2>
+      <div>
+        <details><summary>When will my order arrive?</summary><p>Most orders arrive in 2 to 5 working days. The delivery date is confirmed at checkout.</p></details>
+        <details><summary>Can I change or cancel an order?</summary><p>Yes, any time before it leaves the warehouse. Contact support with your order number.</p></details>
+        <details><summary>How do I return something?</summary><p>Request a return within 14 days, pack the item in its original box and hand it to the courier.</p></details>
+        <details><summary>Do products come with a warranty?</summary><p>Electronics include a 12-month warranty against manufacturing faults.</p></details>
+      </div>
+    </section>
+
+    <section class="newsletter" aria-labelledby="news-title">
+      <div class="wrap">
+        <div><h2 id="news-title">Get the deals first</h2><p>One email a week. Unsubscribe whenever you like.</p></div>
+        <form id="news-form">
+          <label class="sr" for="email">Email address</label>
+          <input id="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          <button class="btn btn-light" type="submit">Sign up</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div><a class="logo" href="./" aria-label="Dukano home">dukano<i></i></a><p>Everyday things at fair prices.</p></div>
+      <nav aria-label="Shop"><h3>Shop</h3><a href="#products" data-go="Electronics">Electronics</a><a href="#products" data-go="Fashion">Fashion</a><a href="#products" data-go="Home">Home</a><a href="#products" data-go="Beauty">Beauty</a></nav>
+      <nav aria-label="Support"><h3>Support</h3><a href="#faq">Common questions</a><a href="#delivery">Delivery and returns</a><a href="#deals">Today's deals</a></nav>
+    </div>
+    <p class="wrap legal">Demo storefront. Products, prices and ratings are samples, and no orders or payments are processed.</p>
+  </footer>
+
+  <dialog class="drawer" id="cart" aria-labelledby="cart-title">
+    <div class="drawer-head"><h2 id="cart-title">Your cart</h2><button class="close" type="button" data-close aria-label="Close cart">&times;</button></div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-foot" id="cart-foot"></div>
+  </dialog>
+
+  <dialog class="modal" id="quick" aria-labelledby="quick-title"><div id="quick-body"></div></dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <noscript><p class="wrap">Turn on JavaScript to browse products.</p></noscript>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

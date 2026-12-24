@@ -203,7 +203,7 @@ $('news-form').addEventListener('submit', async (event) => {
 
 function renderPage() {
   const { settings, products, user } = state;
-  const categories = [...new Map(products.map((p) => [p.category, p])).entries()];
+  const categories = [...new Set(products.map((p) => p.category))].map((name) => [name, products.find((p) => p.category === name)]);
   const link = (name) => `<a href="#products" data-go="${esc(name)}">${esc(name)}</a>`;
   $('departments').innerHTML = categories.map(([name, p]) => `<button type="button" data-go="${esc(name)}">${drawing(p.art)}${esc(name)}</button>`).join('');
   $('chips').innerHTML = ['All', ...categories.map(([name]) => name)].map((name) => `<button type="button" data-go="${esc(name)}">${esc(name)}</button>`).join('');

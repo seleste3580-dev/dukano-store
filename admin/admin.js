@@ -7,6 +7,7 @@ let me;
 let rows = [];
 
 const money = (n, currency = settings.currency) => formatMoney(n, currency);
+const orderCount = (n) => `${n} ${n === 1 ? 'order' : 'orders'}`;
 const day = (iso) => new Date(iso).toLocaleDateString();
 const checked = (on) => (on ? 'checked' : '');
 const input = (label, name, value = '', attrs = 'required', cls = '') => `<label class="${cls}">${label}<input name="${name}" value="${esc(value)}" ${attrs}></label>`;
@@ -68,8 +69,8 @@ function renderDashboard(d) {
   const top = Math.max(...d.days.map((x) => x.total), 1);
   $('view').innerHTML = `
     <div class="stats">
-      <a href="#orders">Sales today<strong>${money(d.today.revenue)}</strong><span class="muted">${d.today.orders} orders</span></a>
-      <a href="#orders">Last 30 days<strong>${money(d.month.revenue)}</strong><span class="muted">${d.month.orders} orders</span></a>
+      <a href="#orders">Sales today<strong>${money(d.today.revenue)}</strong><span class="muted">${orderCount(d.today.orders)}</span></a>
+      <a href="#orders">Last 30 days<strong>${money(d.month.revenue)}</strong><span class="muted">${orderCount(d.month.orders)}</span></a>
       <a href="#orders">Waiting for you<strong>${d.pending}</strong><span class="muted">pending orders</span></a>
       <a href="#customers">Customers<strong>${d.customers}</strong><span class="muted">${d.pendingReviews} reviews to approve</span></a>
     </div>

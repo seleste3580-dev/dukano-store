@@ -28,6 +28,11 @@ services:
       - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy:/data
     depends_on: [app]
+    healthcheck:
+      test: ["CMD", "nc", "-z", "127.0.0.1", "443"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
 
 volumes:
   data:

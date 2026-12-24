@@ -31,7 +31,9 @@ jobs:
           ./deploy/install.sh store.localhost admin@test.dev
           docker compose exec -T -e ADMIN_PASSWORD=admin-pass-1 app node server/admin.js admin@test.dev
       - name: Live store checks over HTTPS
-        run: LIVE_URL=https://store.localhost npm run test:live
+        run: |
+          curl --insecure --silent --show-error --fail --retry 15 --retry-all-errors --retry-delay 1 https://store.localhost/api/health
+          LIVE_URL=https://store.localhost npm run test:live
       - name: Backup and restore
         run: |
           ./deploy/backup.sh
